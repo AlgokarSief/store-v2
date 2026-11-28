@@ -61,3 +61,11 @@ main{padding-top:40px}
 @media(max-width:800px){.strip{top:170px}.hero .shade{background:linear-gradient(to bottom,rgba(5,6,13,.8) 0,rgba(5,6,13,.1) 35%,rgba(5,6,13,.1) 55%,rgba(5,6,13,.95) 100%)}}
 @media(max-width:800px){.pc .ft{flex-direction:column;align-items:stretch;gap:6px}.pc .price{text-align:center}.pc .add{width:100%}}
 @media(min-width:801px){.cap{right:90px}}
+
+.shapes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.shapes span.ps{position:absolute;font-size:0;opacity:.55;filter:drop-shadow(0 0 8px currentColor);animation:psf calc(var(--d)*.55) ease-in-out var(--dl) infinite}
+.ps svg{width:100%;height:100%;display:block;animation:pss calc(var(--d)*.55) linear var(--dl) infinite}
+@keyframes psf{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--dx),-46px)}}
+@keyframes pss{from{transform:rotate(0)}to{transform:rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.ps,.ps svg{animation:none}}
+@media(max-width:800px){.ps:nth-child(n+14){display:none}}
